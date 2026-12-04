@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة النتائج - المشروع النهائي</title>
+    <!-- استدعاء مكتبة Bootstrap 5 نسخة RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- استدعاء ملف التنسيق الخاص بنا -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- العنوان الرئيسي -->
+                <div class="text-center mb-4">
+                    <h1 class="fw-bold text-primary">نظام إدارة النتائج الأكاديمية</h1>
+                    <p class="text-muted">تسجيل درجات الطلاب وتطبيق قواعد لجنة الرأفة</p>
+                </div>
+
+                <!-- بطاقة إدخال البيانات -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-primary text-white fw-bold">
+                        إدخال بيانات الطالب
+                    </div>
+                    <div class="card-body p-4">
+                        <!-- صندوق عرض رسائل الخطأ (فارغ ومخفي مبدئياً) -->
+                        <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label for="studentName" class="form-label fw-semibold">اسم الطالب</label>
+                                <input type="text" id="studentName" class="form-control" placeholder="أدخل الاسم الثلاثي للطالب">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="grade1" class="form-label fw-semibold">درجة المادة الأولى</label>
+                                <input type="number" id="grade1" class="form-control" placeholder="0 - 100">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="grade2" class="form-label fw-semibold">درجة المادة الثانية</label>
+                                <input type="number" id="grade2" class="form-control" placeholder="0 - 100">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="grade3" class="form-label fw-semibold">درجة المادة الثالثة</label>
+                                <input type="number" id="grade3" class="form-control" placeholder="0 - 100">
+                            </div>
+
+                            <div class="col-md-12">
+                                <label for="attendance" class="form-label fw-semibold">نسبة الحضور (%)</label>
+                                <input type="number" id="attendance" class="form-control" placeholder="0 - 100">
+                            </div>
+                        </div>
+
+                        <!-- أزرار التحكم -->
+                        <div class="d-flex gap-2 mt-4">
+                            <button id="addStudentBtn" class="btn btn-primary px-4 fw-bold">إضافة طالب</button>
+                            <button id="mercyBtn" class="btn btn-success px-4 fw-bold">تفعيل لجنة الرأفة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مناطق العرض (قائمة الطلاب + التقرير النهائي) -->
+                <div class="row g-4">
+                    <!-- صندوق قائمة الطلاب المضافين -->
+                    <div class="col-md-6">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-dark text-white fw-bold">
+                                قائمة الطلاب المسجلين
+                            </div>
+                            <div class="card-body">
+                                <div id="studentsListBox" class="list-group list-group-flush">
+                                    <p class="text-muted text-center my-3" id="emptyListMsg">لم يتم إضافة أي طلاب بعد.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- صندوق التقرير النهائي للجنة الرأفة -->
+                    <div class="col-md-6">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-success text-white fw-bold">
+                                التقرير النهائي للجنة الرأفة
+                            </div>
+                            <div class="card-body" id="mercyReportBox">
+                                <p class="text-muted text-center my-3">اضغط على زر "تفعيل لجنة الرأفة" لعرض التقرير.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- استدعاء ملف الجافا سكريبت -->
+    <script src="js/main.js"></script>
+</body>
+</html>
